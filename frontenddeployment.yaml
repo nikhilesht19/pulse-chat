@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontendpulsedeployment
+  namespace: pulsechatns
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: front-end-pulse-app
+  template:
+    metadata:
+      labels:
+        app: front-end-pulse-app
+    spec:
+      containers:
+        - name: pulseapp
+          image: nodejsimage:v7
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5173
